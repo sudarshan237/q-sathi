@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useLive } from "@/lib/useLive";
 import { compareTokens, istToday } from "@/lib/queue";
 import type { Dept, Token } from "@/lib/types";
+import SosBanner from "@/components/SosBanner";
 
 const COLS = "id,label,number,patient_name,age,status,priority,priority_reason,department_id";
 
@@ -58,6 +59,7 @@ function Console() {
           </select>
         </div>
       </header>
+      <SosBanner />
 
       <div className="mx-auto max-w-3xl space-y-6 p-6">
         <section className="rounded-2xl border-2 border-emerald-600 bg-white p-8 text-center">

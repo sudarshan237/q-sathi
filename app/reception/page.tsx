@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useLive } from "@/lib/useLive";
 import { compareTokens, istToday } from "@/lib/queue";
 import { PRIORITY_REASONS, type Dept, type Token } from "@/lib/types";
+import SosBanner from "@/components/SosBanner";
 
 const COLS = "id,label,number,patient_name,age,status,priority,priority_reason,department_id";
 
@@ -76,6 +77,7 @@ function Desk() {
           </Link>
         </div>
       </header>
+      <SosBanner />
 
       {issued && (
         <section className="mx-auto mt-6 max-w-md rounded-xl border-2 border-dashed border-slate-800 bg-white p-6 text-center">

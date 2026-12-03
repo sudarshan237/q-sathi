@@ -1,12 +1,16 @@
 "use client";
 import Link from "next/link";
+import LiveClock from "@/components/LiveClock";
 import { LANGS, useLang, type Lang } from "@/lib/i18n";
 
 export default function SiteHeader() {
   const { lang, setLang, t } = useLang();
   const link = "rounded-full px-3 py-1.5 hover:bg-slate-100";
   return (
-    <header className="sticky top-0 z-20 border-b bg-white/90 backdrop-blur print:hidden">
+    <header className="sticky top-0 z-20 border-b bg-white/95 backdrop-blur print:hidden">
+      <div className="bg-slate-900 px-4 py-1 text-center text-[11px] font-semibold text-slate-200">
+        <LiveClock />
+      </div>
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2">
           <img src="/logo.svg" alt="Q-Sathi logo" className="h-9 w-9" />

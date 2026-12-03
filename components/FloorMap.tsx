@@ -1,12 +1,11 @@
-import { FLOOR_NAMES, ROOMS } from "@/lib/hospital";
+import { ROOMS } from "@/lib/hospital";
 
-export default function FloorMap({ floor, highlight }: { floor: number; highlight?: string }) {
+export default function FloorMap({ floor, highlight, title, note }: { floor: number; highlight?: string; title: string; note: string }) {
   const rooms = ROOMS.filter((r) => r.floor === floor);
   return (
     <div className="overflow-x-auto rounded-2xl border bg-white p-3">
-      <p className="mb-2 text-sm font-bold text-slate-700">{FLOOR_NAMES[floor]}</p>
-      <svg viewBox="0 0 420 260" className="h-auto w-full min-w-[320px]" role="img"
-        aria-label={`Floor plan of the ${FLOOR_NAMES[floor]}`}>
+      <p className="mb-2 text-sm font-bold text-slate-700">{title}</p>
+      <svg viewBox="0 0 420 260" className="h-auto w-full min-w-[320px]" role="img" aria-label={title}>
         <rect x="0" y="0" width="420" height="260" rx="12" className="fill-slate-50" />
         <rect x="20" y="105" width="380" height="50" className="fill-amber-50" />
         <text x="235" y="134" textAnchor="middle" fontSize="10" className="fill-slate-400">CORRIDOR →</text>
@@ -29,7 +28,7 @@ export default function FloorMap({ floor, highlight }: { floor: number; highligh
           );
         })}
       </svg>
-      <p className="mt-1 text-xs text-slate-500">Schematic demo plan, not to scale.</p>
+      <p className="mt-1 text-xs text-slate-500">{note}</p>
     </div>
   );
 }
